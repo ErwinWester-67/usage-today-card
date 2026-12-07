@@ -1,0 +1,16 @@
+# Two tiles. Paste into a dashboard (Edit dashboard → Add card → Manual) or build
+# them with the visual editor: Add card → "Usage today".
+type: vertical-stack
+cards:
+  # Gas from a P1 meter, with a fixed price per m³.
+  - type: custom:usage-today-card
+    entity: sensor.p1_meter_total_gas
+    name: Gas today
+    price: 1.45
+  # Electricity with a tariff sensor from your energy supplier, in blue.
+  - type: custom:usage-today-card
+    entity: sensor.p1_meter_energy_import
+    name: Electricity today
+    tariff_entity: sensor.electricity_price
+    color: [40, 90, 140]
+    decimals: 1
